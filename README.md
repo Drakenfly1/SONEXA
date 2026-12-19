@@ -30,6 +30,14 @@ Ouvrir http://localhost:5173 dans le navigateur. Rechercher « ecouteur », ajou
 
 La commande `npm run build` vérifie les types et produit le dossier `dist`. Les transitions et la présentation synchronisée au défilement sont dans `src/Showcase.tsx`.
 
+## Administration locale
+
+Ouvrir le lien **Administration** du pied de page ou accéder à `/?admin`. Le gestionnaire permet de créer et modifier des fiches, choisir un visuel, archiver et restaurer des produits. Dans Commandes, sélectionner le statut de chaque commande simulée. Le suivi est visible dans Mes commandes.
+
+![Catalogue administrateur](docs/admin.jpg)
+
 ## Périmètre
 
-Utiliser des données fictives. Aucun paiement, envoi ou suivi de stock réel. Les produits et visuels de démonstration sont fictifs. Les visuels officiels Apple et Samsung restent à intégrer.
+Cette démo conserve le catalogue et les commandes dans le stockage local du navigateur, sans authentification. Recharger les autres onglets pour voir les modifications. Utiliser uniquement des données fictives. Avant toute mise en production, prévoir une API avec contrôle des droits, une base de données partagée, la gestion du stock et le paiement.
+
+Les prix sont illustratifs. Les images des Apple AirPods Pro 2, Google Pixel Buds Pro 2, Samsung Galaxy Buds3 Pro, Google Nest Audio et JBL Flip 6 sont des illustrations générées. Vérifier les fiches et remplacer les illustrations par des photos autorisées avant commercialisation.

@@ -1,8 +1,9 @@
+import { Admin } from "./Admin";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
-import { products, load, summary, type Product } from "./store";
+import { products, active, load, summary, type Product } from "./store";
 import { Hero, Selection, Story } from "./Showcase";
 import "./style.css";
 
@@ -25,9 +26,10 @@ function List({ items, open }: { items: Product[]; open: Open }) {
         <button
           key={p.id}
           className="line"
+          disabled={products[p.id]?.archived}
           onClick={() => open(products[p.id])}
         >
-          <img src={p.id + ".webp"} alt="" />
+          <img src={p.image ?? p.id + ".webp"} alt="" />
           <span>
             {p.name}
             <br />
@@ -47,7 +49,7 @@ function Catalog({ initial, open }: { initial: string; open: Open }) {
   const [type, setType] = useState(initial);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState(0);
-  const items = products
+  const items = active
     .filter(
       (p) =>
         (!type || type === p.type) &&
@@ -71,7 +73,7 @@ function Catalog({ initial, open }: { initial: string; open: Open }) {
         onChange={(e) => setType(e.target.value)}
       >
         <option value="">Toutes les catégories</option>
-        {[...new Set(products.map((p) => p.type))].map((t) => (
+        {[...new Set(active.map((p) => p.type))].map((t) => (
           <option key={t}>{t}</option>
         ))}
       </select>
@@ -145,11 +147,10 @@ function App() {
   const p = typeof view === "object" ? view : null;
   return (
     <>
-      <aside>Livraison offerte dès 100 € d’achat</aside>
       <header>
         <nav>
           <button onClick={() => browse()}>Boutique ⌄</button>
-          {["Casques", "Enceintes"].map((t) => (
+          {["Casques", "Écouteurs", "Enceintes"].map((t) => (
             <button key={t} onClick={() => browse(t)}>
               {t}
             </button>
@@ -176,8 +177,8 @@ function App() {
       </header>
       <main>
         <Hero open={set} />
-        <Selection open={set} add={change} browse={browse} />
         <Story open={set} />
+        <Selection open={set} add={change} browse={browse} />
       </main>
       <footer>
         <a className="logo" href="./">
@@ -187,6 +188,10 @@ function App() {
           Livraison et retours
         </button>
         <button onClick={() => set("Mes commandes")}>Mes commandes</button>
+        <a href="?admin">Administration</a>
+        <div className="signature">
+          Sonexa<em>sound</em>
+        </div>
       </footer>
       {view && (
         <Drawer
@@ -196,14 +201,14 @@ function App() {
           {view === "Boutique" && <Catalog initial={category} open={set} />}
           {view === "Mes favoris" && (
             <List
-              items={products.filter((i) => likes.includes(i.id))}
+              items={active.filter((i) => likes.includes(i.id))}
               open={set}
             />
           )}
           {p && (
             <>
               <span className="frame">
-                <img src={p.id + ".webp"} alt={p.name} />
+                <img src={p.image ?? p.id + ".webp"} alt={p.name} />
               </span>
               <div className="row">
                 {p.color}
@@ -238,7 +243,7 @@ function App() {
               <>
                 {items.map((i) => (
                   <div key={i.id} className="line">
-                    <img src={i.id + ".webp"} alt="" />
+                    <img src={i.image} alt="" />
                     <span>
                       {i.name}
                       <br />
@@ -309,7 +314,9 @@ function App() {
             (orders.length ? (
               orders.map((o, k) => (
                 <div key={k}>
-                  <p>Simulation · {o.total} €</p>
+                  <p>
+                    Simulation · {o.total} € · {o.status ?? "Reçue"}
+                  </p>
                   <List
                     open={set}
                     items={o.items.map((i) => ({
@@ -337,6 +344,6 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(
   <MotionConfig reducedMotion="user">
-    <App />
+    {new URLSearchParams(location.search).has("admin") ? <Admin /> : <App />}
   </MotionConfig>,
 );
