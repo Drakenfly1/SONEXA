@@ -176,6 +176,17 @@ function Drawer({
   );
 }
 function App() {
+  useEffect(() => {
+    const src = "https://ia.housedev.fr/widget.js";
+    if (document.querySelector(`script[src="${src}"]`)) return;
+
+    const widget = document.createElement("script");
+    widget.src = src;
+    widget.dataset.agent = "ag_57ca414793a7a544307ed15f";
+    widget.async = true;
+    document.body.appendChild(widget);
+  }, []);
+
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
     let last = window.scrollY;
