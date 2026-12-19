@@ -5,7 +5,10 @@ import { MotionConfig } from "motion/react";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { products, active, load, summary, type Product } from "./store";
 import { Hero, Selection, Story } from "./Showcase";
+import "@fontsource-variable/manrope";
 import "./style.css";
+import "./theme.css";
+import { Features, Portrait, Comparison, Notes } from "./Editorial";
 
 type View =
   | "Boutique"
@@ -177,18 +180,37 @@ function App() {
       </header>
       <main>
         <Hero open={set} />
+        <Features open={set} />
         <Story open={set} />
+        <Portrait />
         <Selection open={set} add={change} browse={browse} />
+        <Comparison open={set} />
       </main>
       <footer>
-        <a className="logo" href="./">
-          SONEXA
-        </a>
-        <button onClick={() => set("Livraison et retours")}>
-          Livraison et retours
-        </button>
-        <button onClick={() => set("Mes commandes")}>Mes commandes</button>
-        <a href="?admin">Administration</a>
+        <Notes />
+        <div>
+          <small>Boutique</small>
+          <button onClick={() => browse()}>Tous les produits</button>
+          {["Enceintes", "Écouteurs", "Casques"].map((t) => (
+            <button key={t} onClick={() => browse(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <div>
+          <small>Découvrir</small>
+          <a href="#collection">Collection</a>
+          <a href="#studio">Le studio</a>
+          <a href="#compare">Comparer</a>
+        </div>
+        <div>
+          <small>Assistance</small>
+          <button onClick={() => set("Livraison et retours")}>
+            Livraison et retours
+          </button>
+          <button onClick={() => set("Mes commandes")}>Mes commandes</button>
+          <a href="?admin">Administration</a>
+        </div>
         <div className="signature">
           Sonexa<em>sound</em>
         </div>
@@ -208,7 +230,11 @@ function App() {
           {p && (
             <>
               <span className="frame">
-                <img src={p.image ?? p.id + ".webp"} alt={p.name} />
+                <img
+                  className="previewProduct"
+                  src={p.image ?? p.id + ".webp"}
+                  alt={p.name}
+                />
               </span>
               <div className="row">
                 {p.color}

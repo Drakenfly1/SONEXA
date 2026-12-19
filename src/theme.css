@@ -1,0 +1,502 @@
+:root {
+  --ink: #080a12;
+  --purple: #6924ff;
+  --rule: #22293a;
+  --paper: #f5f6fa;
+}
+body {
+  font-family: "Manrope Variable", sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 550;
+  background: var(--ink);
+}
+header,
+footer,
+#hero,
+#shop,
+.features,
+.compare,
+.portrait {
+  background: var(--ink);
+  color: var(--paper);
+}
+header {
+  margin: 0 2%;
+  padding: 0 2%;
+  border-radius: 12px;
+  top: 12px;
+  background: #101523ef;
+  backdrop-filter: blur(14px);
+  height: 64px;
+  font-size: 13px;
+}
+header .logo {
+  font: italic bold 23px Georgia;
+  letter-spacing: -1px;
+  text-transform: lowercase;
+}
+#hero {
+  margin-top: -64px;
+  height: 100svh;
+}
+.photo:not(.alt) {
+  mask-image: linear-gradient(black 48%, transparent 100%);
+  filter: brightness(0.79);
+}
+h1 {
+  font-size: 10.8vw;
+  letter-spacing: -0.075em;
+  font-weight: 600;
+}
+h1 span {
+  display: block;
+  transform-origin: left center;
+}
+h2 {
+  font-weight: 550;
+  line-height: 1.13;
+}
+em {
+  color: var(--purple);
+  font-weight: 700;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #989ba5;
+}
+.cta {
+  background: var(--purple);
+  color: white;
+  font-weight: 650;
+  padding: 15px 24px;
+}
+.features,
+.compare {
+  padding: 4vw 2.2vw;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8%;
+  min-height: 62vh;
+  padding: 4% 2%;
+}
+.feature:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.feature > button {
+  width: 48%;
+}
+.feature img {
+  width: min(68%, 46vh);
+  transition: 0.6s;
+}
+.feature > div {
+  width: 41%;
+}
+.feature h2 {
+  font-size: 4.6vw;
+  margin: 18px 0;
+}
+.feature p,
+footer p {
+  color: #bbbdc6;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 28px 0;
+}
+.portrait {
+  text-align: center;
+  padding-top: 7vw;
+}
+.portrait div {
+  height: 48vw;
+  overflow: hidden;
+  margin-top: 4vw;
+}
+.portrait img {
+  width: 100%;
+  height: 126%;
+  margin-top: -6%;
+  object-fit: cover;
+}
+#shop {
+  padding: 7vw 2.2vw;
+}
+#grid {
+  gap: 32px 16px;
+}
+.card {
+  background: #0f1320;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card .row {
+  padding: 6px 16px 22px;
+  gap: 6px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.card .frame,
+.compare img,
+.feature img {
+  background: #15161a;
+}
+.feature img {
+  background: transparent;
+}
+.card img,
+.compare img {
+  transition:
+    filter 0.45s,
+    transform 0.65s;
+}
+.add {
+  background: var(--ink);
+  color: white;
+}
+.compare h2 {
+  font-size: clamp(36px, 2.5vw, 58px);
+  margin-bottom: 3vw;
+}
+.compare > div {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+}
+td,
+th {
+  padding: 20px 24px;
+  vertical-align: middle;
+}
+tr > * + * {
+  border-left: 1px solid var(--rule);
+}
+tbody tr {
+  border-top: 1px solid var(--rule);
+}
+tr > *:first-child {
+  width: 34%;
+}
+thead th {
+  width: 22%;
+  padding-block: 24px;
+}
+thead button {
+  font-size: 20px;
+  letter-spacing: -0.045em;
+  text-align: left;
+}
+thead small {
+  display: block;
+  margin-top: 12px;
+}
+.compare img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  padding: 10px;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  margin-bottom: 16px;
+}
+footer {
+  display: grid;
+  grid-template-columns: 4fr repeat(3, 1fr);
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding: 3% 4.3%;
+}
+footer > div:not(.signature) {
+  display: grid;
+  justify-items: start;
+  gap: 13px;
+  color: #c6c7ce;
+}
+.notes h2 {
+  max-width: 450px;
+  font-size: 40px;
+  color: white;
+  margin-top: 8px;
+}
+.notes p {
+  margin: 3px 0;
+}
+.notes form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 520px);
+}
+.notes input {
+  border-radius: 50px;
+  background: none;
+  border-color: #484951;
+  color: white;
+  min-width: 0;
+}
+.notes i,
+.notes input {
+  font: italic bold 16px Georgia;
+  color: #989ba5;
+}
+.signature {
+  grid-column: 1/-1;
+  font-size: 16.2vw;
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 3vw;
+}
+.signature em {
+  font-weight: 400;
+  letter-spacing: -0.08em;
+}
+dialog {
+  background: #0b0d17;
+  color: white;
+}
+dialog p {
+  color: #c3c6d1;
+}
+dialog .line {
+  border-color: var(--rule);
+}
+dialog input,
+dialog select,
+.close {
+  background: #171a28;
+  border-color: #373a49;
+}
+dialog .frame {
+  background: #15161a;
+}
+@media (min-width: 850px) {
+  dialog:has(.previewProduct) {
+    margin: auto;
+    width: min(960px, 85vw);
+    height: auto;
+    border-radius: 18px;
+    padding: 45px;
+  }
+  article:has(.previewProduct) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    align-items: center;
+  }
+  article:has(.previewProduct) .frame {
+    grid-area: 1/1/8/2;
+  }
+}
+body:has(.admin) {
+  background: #f5f5fa;
+  color: #232335;
+}
+.admin {
+  max-width: 1100px;
+  padding: 32px 5% 90px;
+}
+.admin h2 {
+  margin: 48px 0 8px;
+  font-size: 38px;
+}
+.admin p {
+  color: #69687c;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 32px 0;
+}
+.metrics > div,
+.admin form,
+.admin section {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 30px #29235006;
+}
+.metrics > div:first-child {
+  background: #e8e4ff;
+}
+.metrics > div:last-child {
+  background: #dcf5ec;
+}
+.metrics strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  margin-top: 14px;
+}
+.admin > .row:not(:first-child) {
+  justify-content: start;
+  margin: 20px 0;
+}
+.admin > .line {
+  background: white;
+  border-color: #eeedf5;
+  padding: 10px 20px;
+}
+.admin > .line img {
+  background: #f7f7fa;
+  border-radius: 12px;
+  height: 62px;
+  padding: 6px;
+}
+.admin > button.line {
+  color: #623ad3;
+  padding-block: 22px;
+  border-radius: 18px 18px 0 0;
+}
+.admin .line button {
+  font-size: 13px;
+  color: #57497c;
+  border-radius: 20px;
+  padding: 9px 14px;
+  background: #f6f5fb;
+}
+.admin .cta {
+  background: #6651cf;
+}
+.admin form .cta {
+  width: auto;
+}
+@media (hover: hover) {
+  button,
+  a,
+  tr {
+    transition:
+      color 0.3s,
+      background-color 0.3s,
+      transform 0.35s;
+  }
+  button:hover,
+  a:hover {
+    opacity: 1;
+    color: #976eff;
+  }
+  .cta:hover,
+  .add:hover,
+  .admin .line button:hover {
+    background: #ede8ff;
+    color: #5122bf;
+  }
+  .feature > button:hover img,
+  .card:hover img,
+  thead button:hover img {
+    filter: sepia(0.75) saturate(3) hue-rotate(213deg);
+    transform: scale(1.055);
+  }
+  tbody tr:hover {
+    background: #141329;
+  }
+}
+@media (max-width: 760px) {
+  .copy {
+    top: auto;
+    bottom: 30%;
+  }
+  h1 {
+    font-size: 15vw;
+  }
+  .feature,
+  .feature:nth-child(even) {
+    flex-direction: column;
+    padding: 40px 4%;
+    gap: 28px;
+  }
+  .feature > button,
+  .feature > div {
+    width: 100%;
+  }
+  .feature h2 {
+    font-size: 9vw;
+  }
+  .portrait div {
+    height: 74vw;
+  }
+  #grid {
+    gap: 12px;
+  }
+  .card .row {
+    padding: 0 10px 14px;
+    font-size: 13px;
+  }
+  .compare {
+    padding: 12vw 4%;
+  }
+  .compare h2 {
+    margin-bottom: 28px;
+  }
+  td,
+  th {
+    padding: 15px 10px;
+  }
+  table {
+    min-width: 650px;
+  }
+  footer {
+    grid-template-columns: repeat(2, 1fr);
+    padding-top: 38px;
+    row-gap: 32px;
+  }
+  .notes {
+    grid-column: 1/-1;
+  }
+  .notes h2 {
+    font-size: 34px;
+  }
+  .admin {
+    font-size: 13px;
+    padding: 24px 3%;
+  }
+  .metrics {
+    gap: 6px;
+  }
+  .metrics > div {
+    padding: 12px 8px;
+    font-size: 11px;
+  }
+  .metrics strong {
+    font-size: 20px;
+  }
+  .admin > .line {
+    padding: 10px 5px;
+  }
+  .admin .line button {
+    padding: 7px;
+    font-size: 12px;
+  }
+}
+.signature {
+  font-size: 17.5vw;
+}
+#compare,
+#collection,
+#studio {
+  scroll-margin-top: 82px;
+}
+@media (max-width: 600px) {
+  .compare tr > *:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--ink);
+    width: 115px;
+  }
+  .compare small {
+    font-size: 9px;
+  }
+}

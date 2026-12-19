@@ -21,8 +21,31 @@ export function Admin() {
         </a>
         <a href="./">Voir la boutique ↗</a>
       </div>
-      <h2>Administration</h2>
+      <h2>Tableau de bord</h2>
       <p>Démo locale · Données de ce navigateur uniquement</p>
+      <div className="metrics">
+        <div>
+          En ligne<strong>{catalog.filter((p) => !p.archived).length}</strong>
+        </div>
+        <div>
+          À traiter
+          <strong>
+            {
+              store.orders.filter((o) => !o.status || o.status === "Reçue")
+                .length
+            }
+          </strong>
+        </div>
+        <div>
+          Ventes simulées
+          <strong>
+            {store.orders
+              .filter((o) => o.status !== "Annulée")
+              .reduce((s, o) => s + o.total, 0)}{" "}
+            €
+          </strong>
+        </div>
+      </div>
       <div className="row">
         <button
           className={!orders ? "cta" : ""}

@@ -45,6 +45,8 @@ export function Hero({ open }: Open) {
     target: hero,
     offset: ["start start", "end start"],
   });
+  const tilt = useTransform(scrollYProgress, [0, 0.55], [0, 19]);
+  const drop = useTransform(scrollYProgress, [0, 0.55], ["0%", "60%"]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const reduce = useReducedMotion();
   if (!slides.length) return null;
@@ -74,7 +76,7 @@ export function Hero({ open }: Open) {
         >
           <motion.img
             className={id !== 4 ? "photo alt" : "photo"}
-            src={id === 4 ? "hero.webp" : products[id].image}
+            src={id === 4 ? "cameroun-0.webp" : products[id].image}
             alt={products[id].name}
             style={{ y: reduce ? 0 : y }}
             initial={{ scale: 1.09 }}
@@ -99,7 +101,9 @@ export function Hero({ open }: Open) {
             animate={{ y: 0 }}
             transition={{ duration: 0.9, ease }}
           >
-            {title}
+            <motion.span style={reduce ? {} : { rotate: tilt, y: drop }}>
+              {title}
+            </motion.span>
           </motion.h1>
         </motion.div>
       </AnimatePresence>
