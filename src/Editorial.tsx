@@ -5,7 +5,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "motion/react";
-import { products, type Product } from "./store";
+import { active, products, type Product } from "./store";
 type Props = { open: (p: Product) => void };
 const models = [
   {
@@ -30,49 +30,113 @@ const models = [
     specs: ["65 Hz – 20 kHz", "2 × 40 mm", "16 h", "620 g"],
   },
 ].filter((m) => !m.p.archived);
-export function Features({ open }: Props) {
+const lines = [
+  {
+    id: 4,
+    type: "Casques",
+    label: "Studio",
+    title: "Studio",
+    suffix: "référence.",
+    description:
+      "Des casques pour les longues sessions. Un son précis, des coussinets enveloppants et chaque détail du mix à portée d’oreille.",
+    use: "Mixage · Mastering · Écoute prolongée",
+  },
+  {
+    id: 5,
+    type: "Écouteurs",
+    label: "Quotidien",
+    title: "Sans fil,",
+    suffix: "au quotidien.",
+    description:
+      "Une bulle de calme dans les transports, de la liberté à l’entraînement. Toute la musique du studio dans un format de poche.",
+    use: "Trajets · Sport · Bureau",
+  },
+  {
+    id: 9,
+    type: "Enceintes",
+    label: "Maison",
+    title: "Hi-fi",
+    suffix: "à la maison.",
+    description:
+      "Du salon à la terrasse, des enceintes compactes qui laissent respirer les voix et donnent du corps aux basses.",
+    use: "Salon · Cuisine · Terrasse",
+  },
+];
+export function Features({
+  open,
+  browse,
+}: Props & { browse: (type: string) => void }) {
   return (
     <section className="features" id="collection">
-      {models
-        .map((m) => ({
-          ...m,
-          p:
-            ({ 1: products[9], 2: products[5] } as Record<number, Product>)[
-              m.p.id
-            ] ?? m.p,
-        }))
-        .filter((m) => !m.p.archived)
-        .map(({ p, title, suffix, kind }, i) => (
-          <motion.div
-            key={p.id}
-            className="feature"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <button onClick={() => open(p)} aria-label={p.name}>
-              <img src={p.image} alt="" />
-            </button>
-            <div>
-              <small>
-                0{i + 1} / {kind}
-              </small>
-              <h2>
-                <em>{title}</em> {suffix}
-              </h2>
-              <p>{p.description}</p>
-              <hr />
-              <div className="row">
-                {p.price} €{" "}
-                <button className="cta" onClick={() => open(p)}>
-                  Découvrir ↗
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+      {lines.map((line, i) => (
+        <Line key={line.id} line={line} index={i} open={open} browse={browse} />
+      ))}
     </section>
+  );
+}
+function Line({
+  open,
+  browse,
+  line,
+  index,
+}: Props & {
+  line: (typeof lines)[number];
+  index: number;
+  browse: (type: string) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["13%", "-13%"]);
+  const items = active.filter((p) => p.type === line.type);
+  const p = items.find((p) => p.id === line.id) ?? items[0];
+  if (!p) return null;
+  return (
+    <div className="feature" ref={ref}>
+      <motion.button
+        style={reduce ? {} : { y }}
+        onClick={() => open(p)}
+        aria-label={p.name}
+      >
+        <img src={p.image} alt={p.name} />
+      </motion.button>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ amount: 0.15, once: true }}
+        transition={{ duration: 0.65 }}
+      >
+        <small>
+          0{index + 1} / 03 · {line.label}
+        </small>
+        <h2>
+          <em>{line.title}</em> {line.suffix}
+        </h2>
+        <p>{line.description}</p>
+        <dl>
+          <dt>À la une</dt>
+          <dd>
+            {items
+              .slice(0, 3)
+              .map((p) => p.name)
+              .join(" · ")}
+          </dd>
+          <dt>Pour</dt>
+          <dd>{line.use}</dd>
+        </dl>
+        <div className="row">
+          <small>
+            {items.length} produit{items.length > 1 ? "s" : ""}
+          </small>
+          <button className="cta" onClick={() => browse(line.type)}>
+            Voir les {line.type.toLowerCase()} ↗
+          </button>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 export function Portrait() {

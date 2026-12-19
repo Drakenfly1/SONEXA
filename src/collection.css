@@ -1,0 +1,444 @@
+header {
+  transition: translate 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+header.away:not(:focus-within):not(:hover) {
+  translate: 0 -130%;
+}
+.heroTrack {
+  height: 184svh;
+  margin-top: -64px;
+}
+.heroTrack #hero {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  min-height: 0;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 65% 24%,
+    transparent 0%,
+    #080a12c9 36%,
+    var(--ink) 74%
+  );
+  pointer-events: none;
+}
+#hero h1 {
+  bottom: 13%;
+  left: 4%;
+  font-size: min(10.65vw, 23svh);
+  white-space: nowrap;
+  line-height: 1.15;
+}
+#hero h1 span {
+  display: inline-block;
+}
+.copy {
+  left: 4.2%;
+  width: min(390px, 32vw);
+  top: 32%;
+}
+.copy small,
+.specStrip small,
+.scrollCue,
+.chapter,
+.headline small,
+.hours small,
+.techGrid small,
+.feature small,
+.feature dt,
+.principles small {
+  font-size: clamp(9px, 0.64vw, 12px);
+  letter-spacing: 0.16em;
+  color: #aaaab2;
+  text-transform: uppercase;
+}
+.copy small:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--purple);
+  margin-right: 10px;
+}
+.copy p {
+  font-size: clamp(18px, 1.25vw, 24px);
+  margin: 16px 0;
+  line-height: 1.32;
+}
+.specStrip,
+.scrollCue {
+  position: absolute;
+  bottom: 5%;
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+.specStrip {
+  left: 4.2%;
+}
+.scrollCue {
+  right: 4.2%;
+}
+.controls {
+  bottom: 13%;
+  right: 4.2%;
+}
+.controls button {
+  width: 34px;
+  height: 34px;
+}
+.features {
+  padding: 3vw 2.2%;
+}
+.feature {
+  gap: 12%;
+  padding: 3vw 0;
+  min-height: 0;
+  justify-content: space-between;
+}
+.feature > div {
+  width: 39%;
+}
+.feature > button {
+  width: 49%;
+}
+.feature img {
+  width: min(60%, 49vh);
+}
+.feature h2 {
+  font-size: clamp(40px, 3.7vw, 82px);
+  margin: 12px 0;
+}
+.feature p {
+  max-width: 48ch;
+  line-height: 1.45;
+  font-size: clamp(15px, 1vw, 20px);
+  color: #d3d3da;
+}
+.feature > div > small {
+  color: #9767fc;
+}
+.feature dl {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  gap: 10px 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--rule);
+  margin: 2vw 0 1vw;
+}
+.feature dd {
+  margin: 0;
+  font-size: 13px;
+}
+.feature dt {
+  align-self: center;
+}
+.principles {
+  padding: 5vw 2.2%;
+}
+.principles > small {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.principles h2,
+.headline h2 {
+  font-size: clamp(32px, 2.8vw, 62px);
+  margin: 14px 0;
+}
+.principles > div > div {
+  border-radius: 12px;
+  border: 1px solid #1c2032;
+  padding: 1.5vw;
+  transition:
+    translate 0.3s,
+    border-color 0.3s;
+}
+.principles > div > div:hover {
+  translate: 0 -6px;
+  border-color: #5325ac;
+}
+.principles b {
+  font-size: 6vw;
+  line-height: 1.1;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2vw;
+  letter-spacing: -0.06em;
+}
+.principles h3 {
+  font-size: clamp(18px, 1.25vw, 26px);
+}
+.principles p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.story {
+  height: 265svh;
+  background: var(--ink);
+  color: white;
+}
+.studio {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 1px),
+    #ffffff04 calc(10% - 1px) 10%
+  );
+}
+.studio img {
+  margin: 0;
+  width: min(50vw, 67svh);
+  scale: -1 1;
+  filter: drop-shadow(0 18px 25px #0006);
+}
+.halo {
+  position: absolute;
+  width: min(90vw, 98svh);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    closest-side,
+    #6920ff88,
+    #3d0f9033 56%,
+    transparent
+  );
+}
+.headline {
+  position: absolute;
+  top: 5%;
+  text-align: center;
+}
+.hours {
+  position: absolute;
+  right: 4%;
+  bottom: 21%;
+  font-size: min(10vw, 18vh);
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px #6027e3;
+  line-height: 1;
+}
+.hours span,
+.hours small,
+.techGrid small {
+  display: block;
+}
+.hours span {
+  font-size: 0.55em;
+}
+.hours small {
+  margin-top: 16px;
+  -webkit-text-stroke: 0;
+}
+.techGrid {
+  position: absolute;
+  bottom: 16%;
+  width: 92%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.techGrid small {
+  margin-bottom: 8px;
+}
+.techGrid small:before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, #6139c9, transparent);
+  width: 38%;
+  margin-bottom: 13px;
+}
+.studioLinks {
+  position: absolute;
+  bottom: 4%;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 14px;
+}
+.studioLinks a {
+  border-bottom: 1px solid;
+}
+.studioLinks:focus-within {
+  opacity: 1 !important;
+}
+.chapter {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+}
+#shop > .row {
+  align-items: flex-end;
+}
+#shop > .row > button {
+  border-radius: 30px;
+  background: #111624;
+  border: 1px solid var(--rule);
+  padding: 15px 22px;
+}
+@media (max-width: 800px) {
+  .copy {
+    width: 60%;
+    top: auto;
+    bottom: 32%;
+  }
+  #hero h1 {
+    font-size: 15vw;
+    bottom: 17%;
+  }
+  .controls {
+    bottom: 9%;
+  }
+  .specStrip {
+    bottom: 3%;
+    gap: 10px;
+  }
+  .specStrip small {
+    font-size: 8px;
+    letter-spacing: 0.07em;
+  }
+  .scrollCue,
+  .chapter {
+    display: none;
+  }
+  .feature {
+    padding: 38px 4%;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .feature > button,
+  .feature > div {
+    width: 100%;
+  }
+  .feature h2 {
+    font-size: 9vw;
+  }
+  .feature dl {
+    grid-template-columns: 26% 1fr;
+    margin: 18px 0;
+  }
+  .principles > div > div {
+    padding: 14px;
+  }
+  .principles b {
+    font-size: 44px;
+  }
+  .studio img {
+    width: min(79vw, 44svh);
+  }
+  .headline {
+    top: 11%;
+  }
+  .techGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    bottom: 15%;
+    font-size: 14px;
+  }
+  .hours {
+    right: 6%;
+    bottom: 31%;
+    font-size: 14vw;
+  }
+  .hours small {
+    font-size: 8px;
+  }
+  .studioLinks {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .studioLinks .cta,
+  #shop > .row > button {
+    padding: 12px;
+  }
+}
+@media (max-height: 540px) {
+  .copy {
+    top: 34%;
+    bottom: auto;
+    width: 55%;
+  }
+  .copy p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+  .copy .cta {
+    padding: 8px 14px;
+  }
+  #hero h1 {
+    font-size: 16svh;
+  }
+  .techGrid {
+    grid-template-columns: repeat(4, 1fr);
+    bottom: 21%;
+    font-size: 12px;
+  }
+  .hours {
+    font-size: 11vh;
+    bottom: 37%;
+  }
+  .studioLinks .cta {
+    padding: 7px 14px;
+  }
+  .headline {
+    top: 2%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroTrack,
+  .story {
+    height: auto;
+  }
+  .studio img {
+    width: min(60vw, 42svh);
+  }
+  .headline {
+    top: 12%;
+  }
+}
+#hero h1 {
+  overflow: hidden;
+  padding: 0 0.09em 0.08em 0;
+  bottom: 10%;
+  font-size: min(11.45vw, 28svh);
+}
+#hero .photo:not(.alt) {
+  filter: brightness(0.72);
+  object-position: 55% center;
+}
+#hero .copy {
+  isolation: isolate;
+}
+#hero .copy::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: radial-gradient(ellipse at left, #080a1280, transparent 72%);
+}
+@media (max-width: 800px) {
+  #hero h1 {
+    bottom: 17%;
+    font-size: 15.5vw;
+  }
+  #hero .photo:not(.alt) {
+    object-position: 59% center;
+  }
+}
+@media (max-height: 540px) {
+  #hero h1 {
+    bottom: 10%;
+    font-size: 16svh;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #hero .photo:not(.alt) {
+    height: 67%;
+    object-position: 66% center;
+    mask-image: linear-gradient(black 60%, transparent 100%);
+  }
+}

@@ -25,6 +25,7 @@ import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
 import "./effects.css";
+import "./collection.css";
 import { Features, Portrait, Comparison, Notes } from "./Editorial";
 
 type View =
@@ -173,6 +174,19 @@ function Drawer({
   );
 }
 function App() {
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const top = window.scrollY;
+      if (Math.abs(top - last) < 6 && top > 80) return;
+      header.current?.classList.toggle("away", top > 80 && top > last);
+      last = top;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const [view, set] = useState<View>(null);
   const [category, setCategory] = useState("");
   const [store, update] = useState(load);
@@ -225,7 +239,7 @@ function App() {
   const p = typeof view === "object" ? view : null;
   return (
     <>
-      <header>
+      <header ref={header}>
         <nav>
           <button onClick={() => browse()}>Boutique ⌄</button>
           {["Casques", "Écouteurs", "Enceintes"].map((t) => (
@@ -264,7 +278,7 @@ function App() {
         ) : (
           <>
             <Hero open={set} />
-            <Features open={set} />
+            <Features open={set} browse={browse} />
             <Principles />
             <Story open={set} />
           </>

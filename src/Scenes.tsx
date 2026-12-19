@@ -9,16 +9,35 @@ import {
 } from "motion/react";
 import { products } from "./store";
 const facts = [
-  ["01", "L’écoute", "Chaque modèle a sa signature sonore."],
-  ["02", "La matière", "Du métal brossé aux coussinets souples."],
-  ["03", "Le confort", "Des formes pensées pour les longues sessions."],
-  ["04", "La liberté", "Le son vous suit, du studio à la rue."],
+  [
+    "01",
+    "À l’écoute de Douala",
+    "Du calme du studio au bruit de la ville, le son se vit partout.",
+  ],
+  [
+    "02",
+    "Réparer pour durer",
+    "Coussinets, câbles et pièces remplaçables selon les modèles.",
+  ],
+  [
+    "03",
+    "Expédier avec soin",
+    "Protéger chaque produit et réduire les emballages superflus.",
+  ],
+  [
+    "04",
+    "Une sélection resserrée",
+    "Peu de références, chacune choisie pour un usage précis.",
+  ],
 ];
 export function Principles() {
   return (
     <section className="principles">
+      <small>
+        La promesse Sonexa <em>04 engagements</em>
+      </small>
       <h2>
-        Conçu <em>pour durer.</em>
+        Conçu <em>une fois.</em> Pensé pour durer.
       </h2>
       <div>
         {facts.map(([n, t, d], i) => (
@@ -64,7 +83,7 @@ export function Anatomy() {
   ] as const;
   if (products[4].archived) return null;
   return (
-    <section className="anatomy">
+    <section className="anatomy" id="anatomie">
       <div>
         <small>Studio Max / Anatomie</small>
         <h2>

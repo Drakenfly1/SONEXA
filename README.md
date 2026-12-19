@@ -4,7 +4,9 @@ Boutique audio de démonstration en français, avec React, TypeScript, Motion et
 
 ![Accueil sur ordinateur](docs/accueil.jpg)
 
+![Sortie progressive des lettres au défilement](docs/pure-sound.jpg)
 ![Présentation en alternance](docs/features.jpg)
+![Les quatre engagements Sonexa](docs/engagements.jpg)
 ![Portrait à Douala](docs/portrait.jpg)
 ![Comparateur](docs/compare.jpg)
 ![Pied de page](docs/footer.jpg)
