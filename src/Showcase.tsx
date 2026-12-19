@@ -185,11 +185,7 @@ export function Hero({ open }: Open) {
   );
 }
 
-export function Selection({
-  open,
-  add,
-  browse,
-}: Open & { add: (p: Product) => void; browse: () => void }) {
+export function Selection({ open, add }: Open & { add: (p: Product) => void }) {
   const reduce = useReducedMotion();
   return (
     <section id="shop">
@@ -201,9 +197,9 @@ export function Selection({
             <br />À vous de juger.
           </h2>
         </div>
-        <button onClick={browse}>
+        <a href="?catalogue">
           Tous les produits <ArrowUpRight className="arrow" />
-        </button>
+        </a>
       </div>
       <div id="grid">
         {active
@@ -224,7 +220,7 @@ export function Selection({
                 </span>
                 <span className="row">
                   {p.name}
-                  <span>{p.price} €</span>
+                  <span>{p.soldOut ? "En rupture" : p.price + " €"}</span>
                 </span>
               </a>
               <button
@@ -236,6 +232,7 @@ export function Selection({
               </button>
               <button
                 className="add"
+                disabled={p.soldOut}
                 aria-label={"Ajouter " + p.name}
                 onClick={() => add(p)}
               >

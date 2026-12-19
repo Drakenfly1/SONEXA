@@ -62,3 +62,24 @@ Cliquer sur une carte pour ouvrir la fiche complète, ou sur l’œil pour affic
 ![Bandeau animé](docs/bandeau.jpg)
 
 <img src="docs/apercu390.jpg" width="240" alt="Aperçu mobile"> <img src="docs/fiche390.jpg" width="240" alt="Fiche mobile"> <img src="docs/anatomie390.jpg" width="240" alt="Points interactifs sur mobile">
+
+## Tous les produits
+
+La page `/?catalogue` regroupe les catégories, le filtre de disponibilité, le tri par nom ou par prix, l’aperçu rapide et la comparaison de trois articles. Dans l’administration, cocher « En rupture de stock » pour retirer un produit de la vente tout en le laissant visible. Cette disponibilité est enregistrée dans le navigateur.
+
+![Catalogue sur ordinateur](docs/catalogue1600.jpg)
+![Disponibilité et journal](docs/filtre1600.jpg)
+
+<img src="docs/catalogue390.jpg" alt="Catalogue mobile" width="290"> <img src="docs/filtre390.jpg" alt="Filtre mobile" width="290">
+
+## Anatomie du Studio Max
+
+Sur la page d’accueil ou dans `/?produit=4`, survoler les points violets ou les activer au toucher ou au clavier. Échap referme le détail. Le défilement fait ensuite pivoter une paire de photos en perspective avant de révéler le texte et les villes en orbite. La préférence de réduction des animations affiche directement le second portrait.
+
+![Détail de la réduction de bruit](docs/tech1600.jpg)
+![Début de la rotation](docs/flip281600.jpg)
+![Rotation en perspective](docs/flip521600.jpg)
+![Salle d’écoute](docs/flip941600.jpg)
+![Villes en orbite](docs/orbite1600.jpg)
+
+<img src="docs/tech390.jpg" width="220" alt="Anatomie mobile"> <img src="docs/flip52390.jpg" width="220" alt="Rotation mobile"> <img src="docs/orbite390.jpg" width="220" alt="Orbites mobiles">

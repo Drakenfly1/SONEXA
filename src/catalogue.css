@@ -1,0 +1,670 @@
+#shop > .row > a,
+.tileTools button {
+  background: #101522;
+  border: 1px solid var(--rule);
+  border-radius: 40px;
+  padding: 15px 22px;
+}
+.collectionPage,
+.blueprint,
+.field,
+.flipTrack,
+.network {
+  color: var(--paper);
+}
+.catalogHero {
+  height: clamp(370px, 31vw, 680px);
+  margin-top: -64px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 2.3% 5.5%;
+}
+.catalogHero img,
+.journal img,
+.turn img,
+.veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalogHero img {
+  filter: brightness(0.72);
+}
+.catalogHero > div {
+  position: relative;
+  text-shadow: 0 1px 15px #0008;
+}
+.catalogHero h1 {
+  position: static;
+  font-size: clamp(40px, 4vw, 90px);
+  letter-spacing: -0.055em;
+  margin: 22px 0 0;
+}
+.categoryRail,
+.catalogTools,
+.catalogGrid {
+  margin: 0 2.3%;
+}
+.categoryRail {
+  display: flex;
+  gap: 12px;
+  padding: 20px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.categoryRail button {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #101522;
+  border: 1px solid transparent;
+}
+.categoryRail button:hover,
+.categoryRail button[aria-pressed="true"] {
+  border-color: #6853a5;
+  background: #19192c;
+  color: #fff;
+}
+.categoryRail img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #18191c;
+}
+.categoryRail small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.catalogTools,
+.catalogTools summary,
+.catalogTools label,
+.catalogTools details label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.catalogTools {
+  justify-content: space-between;
+  padding: 4vw 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.catalogTools details {
+  position: relative;
+  padding: 0;
+  border: 0;
+}
+.catalogTools svg {
+  width: 14px;
+  transition: transform 0.25s;
+}
+.catalogTools details[open] svg {
+  transform: rotate(180deg);
+}
+.catalogTools details div {
+  position: absolute;
+  top: 115%;
+  left: 0;
+  z-index: 2;
+  background: #101522;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  width: 250px;
+  padding: 18px;
+  box-shadow: 0 15px 45px #0004;
+  animation: pop 0.22s ease-out;
+}
+.catalogTools details button {
+  margin-bottom: 12px;
+  color: #c3badc;
+}
+.catalogTools details label {
+  cursor: pointer;
+  padding: 4px;
+}
+.catalogTools details label:has(:disabled),
+.collectionPage button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.catalogTools input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--purple);
+}
+.catalogTools span {
+  margin-left: auto;
+  color: #aaa;
+}
+.catalogTools select {
+  background: var(--ink);
+  color: white;
+  width: auto;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 24px 0 6vw;
+}
+.itemTile,
+.journal {
+  background: #101421;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.itemTile {
+  padding: 12px 12px 21px;
+  font-size: 13px;
+}
+.itemTile a {
+  display: block;
+}
+.itemTile a > div {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #161719;
+  margin-bottom: 16px;
+}
+.itemTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10%;
+  transition:
+    transform 0.6s,
+    filter 0.45s;
+}
+.itemTile:hover img {
+  transform: scale(1.06);
+  filter: sepia(0.65) saturate(2.7) hue-rotate(210deg);
+}
+.itemTile h3 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  margin: 6px 0;
+  font-weight: 700;
+}
+.tileTools {
+  position: absolute;
+  bottom: 120px;
+  right: 18px;
+  display: grid;
+  gap: 7px;
+}
+.tileTools button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--ink);
+  transition:
+    translate 0.3s,
+    opacity 0.3s,
+    background 0.25s;
+}
+.tileTools button[aria-pressed="true"],
+.tileTools button:hover {
+  background: var(--purple);
+  color: white;
+}
+.tileTools svg {
+  width: 16px;
+}
+@media (hover: hover) {
+  .itemTile:not(:hover):not(:focus-within)
+    .tileTools
+    button:not([aria-pressed="true"]) {
+    opacity: 0;
+    translate: 10px 0;
+  }
+  .tileTools button:nth-child(2) {
+    transition-delay: 0.04s;
+  }
+  .tileTools button:nth-child(3) {
+    transition-delay: 0.08s;
+  }
+}
+.journal {
+  grid-column: span 2;
+  text-align: left;
+  display: flex;
+  align-items: flex-end;
+  padding: 5%;
+  min-height: 300px;
+}
+.journal img {
+  transition: transform 0.8s;
+  mask-image: linear-gradient(black 44%, #0004);
+}
+.journal:hover {
+  opacity: 1;
+  color: white;
+}
+.journal:hover img {
+  transform: scale(1.055);
+}
+.journal span {
+  position: relative;
+  max-width: 18ch;
+  font-size: clamp(26px, 2.3vw, 52px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.journal small {
+  display: block;
+  margin-bottom: 14px;
+  color: white;
+}
+.articleSheet img {
+  width: 100%;
+  border-radius: 12px;
+}
+.articleSheet h2 {
+  font-size: 34px;
+  margin: 20px auto;
+}
+.tray {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  margin: auto;
+  width: min(94%, 960px);
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  background: #141726ed;
+  backdrop-filter: blur(18px);
+  animation: pop 0.28s;
+}
+.tray > div + div {
+  display: flex;
+  overflow: auto;
+  gap: 18px;
+  padding-top: 14px;
+  font-size: 13px;
+}
+.tray > div + div > div {
+  flex: 1;
+  min-width: 145px;
+}
+.tray p {
+  color: #c9b7ff;
+}
+.blueprint {
+  display: grid;
+  grid-template-columns: 37% 60%;
+  gap: 3%;
+  padding: 6vw 2.25%;
+  scroll-margin-top: 52px;
+}
+.blueprint h2 {
+  font-size: clamp(36px, 4.3vw, 82px);
+  margin: 18px 0;
+}
+.blueprint p,
+.blueprint dd,
+.network p {
+  color: #babcc6;
+  max-width: 40ch;
+  margin: 16px 0 30px;
+}
+.blueprint dl {
+  overflow: hidden;
+}
+.blueprint > div:first-child button,
+.field a {
+  border-bottom: 1px solid #777;
+  padding-bottom: 5px;
+}
+.diagram {
+  border: 1px solid #171b28;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  padding: 2vw 0;
+}
+.diagram .pins {
+  width: min(92%, 64svh);
+  aspect-ratio: 1;
+}
+.diagram .pins img,
+.field img {
+  mix-blend-mode: screen;
+}
+.point {
+  position: absolute;
+  z-index: 1;
+}
+.point:has([aria-expanded="true"]) {
+  z-index: 2;
+}
+.diagram .point button {
+  position: absolute;
+  inset: -20px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  animation: none;
+  transform: none;
+  color: white;
+}
+.point button:before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  background: var(--purple);
+  border-radius: 50%;
+  animation: pulse 2.2s infinite;
+  transition: 0.2s;
+}
+.point button[aria-expanded="true"]:before {
+  background: white;
+  scale: 1.25;
+}
+.point span,
+.point strong {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: bold;
+}
+.point span,
+.point [role="tooltip"] {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 3px;
+  background: #080a12de;
+  padding: 9px 13px;
+  border-radius: 6px;
+}
+.point span {
+  white-space: nowrap;
+}
+.point [aria-expanded="true"] span {
+  opacity: 0;
+}
+.point [role="tooltip"] {
+  top: -27px;
+  left: 20px;
+  width: 225px;
+  pointer-events: none;
+  border: 1px solid #ffffff14;
+  font-size: 13px;
+  color: #ced0db;
+  backdrop-filter: blur(12px);
+}
+.point strong {
+  display: block;
+  color: white;
+  margin-bottom: 4px;
+}
+.point0 span,
+.point0 [role="tooltip"],
+.point3 span,
+.point3 [role="tooltip"] {
+  left: auto;
+  right: calc(100% + 10px);
+}
+.point1 [role="tooltip"],
+.point2 [role="tooltip"] {
+  left: auto;
+  right: 22px;
+}
+.field {
+  text-align: center;
+  padding: 4vw 0 10vw;
+}
+.field img {
+  width: min(68svh, 92vw);
+  mask-image: linear-gradient(black 58%, transparent);
+}
+.field div {
+  position: relative;
+  margin: -8svh auto 0;
+  max-width: 630px;
+  padding: 0 22px;
+}
+.field h2 {
+  font-size: clamp(30px, 2.5vw, 54px);
+  margin: 18px 0 30px;
+}
+.flipTrack {
+  height: 290svh;
+}
+.flipStage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  perspective: 135vw;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.turn img {
+  backface-visibility: hidden;
+}
+.turn img + img {
+  transform: rotateY(180deg);
+  object-position: 40% center;
+}
+.veil {
+  background: var(--ink);
+}
+.statement {
+  position: relative;
+  text-align: center;
+  max-width: 850px;
+  padding: 20px;
+}
+.statement h2,
+.network h2 {
+  font-size: clamp(36px, 3.7vw, 78px);
+  margin: 16px 0;
+}
+.statement p {
+  color: white;
+  max-width: 55ch;
+  margin: auto;
+}
+.network {
+  text-align: center;
+  padding: 6vw 0;
+  overflow: hidden;
+}
+.network h2,
+.network p {
+  margin: 14px auto;
+  max-width: 22ch;
+}
+.network p {
+  max-width: 45ch;
+}
+.rings {
+  position: relative;
+  width: min(56vw, 590px);
+  aspect-ratio: 1;
+  margin: 70px auto;
+  display: grid;
+  place-items: center;
+}
+.rings b {
+  font-size: 32px;
+  text-shadow: 0 0 36px #af87ff;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed #ffffff16;
+  animation: spin 48s linear infinite;
+}
+.ring + .ring {
+  inset: 23%;
+  animation: spin 34s linear infinite reverse;
+}
+.ring > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ring span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+}
+.ring i {
+  display: block;
+  font-size: 13px;
+  font-style: normal;
+  border-radius: 22px;
+  padding: 8px 13px;
+  background: #10121e;
+  box-shadow: 0 0 32px #6924ff38;
+  animation: spin 48s linear infinite reverse;
+}
+.ring + .ring i {
+  animation: spin 34s linear infinite;
+}
+.ring i:before {
+  content: "◈";
+  color: #9262ff;
+  margin-right: 6px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 950px) {
+  .catalogGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blueprint {
+    grid-template-columns: 1fr;
+    padding: 12vw 5%;
+    gap: 28px;
+  }
+  .diagram {
+    padding: 7vw 0;
+  }
+}
+@media (max-width: 1250px) {
+  .point3 [role="tooltip"] {
+    left: 18px;
+    right: auto;
+  }
+  .point0 [role="tooltip"] {
+    right: auto;
+    left: -108px;
+    top: 24px;
+  }
+  .point span {
+    left: auto;
+    right: 100%;
+  }
+  .point3 span {
+    left: 100%;
+    right: auto;
+  }
+}
+@media (max-width: 650px) {
+  .catalogTools,
+  .catalogTools label {
+    font-size: 12px;
+  }
+  .catalogGrid {
+    gap: 10px;
+  }
+  .itemTile {
+    padding: 7px;
+  }
+  .itemTile h3 {
+    font-size: 14px;
+  }
+  .tileTools {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin: 12px 0 4px;
+  }
+  .tileTools button {
+    opacity: 1 !important;
+    translate: none !important;
+    width: 34px;
+    height: 34px;
+  }
+  .journal {
+    min-height: 240px;
+  }
+  #shop > .row > a {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .point [role="tooltip"] {
+    width: min(190px, 54vw);
+  }
+  .flipStage {
+    perspective: 180vw;
+  }
+  .rings {
+    width: 74vw;
+  }
+  .ring i {
+    padding: 6px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flipTrack {
+    height: auto;
+  }
+}
+.itemTile img[src="0.webp"],
+.itemTile img[src="1.webp"],
+.itemTile img[src="2.webp"],
+.itemTile img[src="3.webp"] {
+  padding: 0;
+  object-fit: cover;
+}
+.tileTools button:disabled,
+.card .add:disabled {
+  cursor: not-allowed;
+}
+.ring i {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .ring i {
+    font-size: 9px;
+    padding: 5px;
+  }
+  .rings {
+    width: 72vw;
+  }
+}

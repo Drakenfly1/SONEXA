@@ -137,6 +137,16 @@ export function Admin() {
             />
           </label>
           <label>
+            <input
+              type="checkbox"
+              style={{ width: "auto" }}
+              checked={!!edit.soldOut}
+              onChange={(e) => setEdit({ ...edit, soldOut: e.target.checked })}
+            />{" "}
+            En rupture de stock
+          </label>
+          <br />
+          <label>
             Visuel
             <select
               value={edit.image}

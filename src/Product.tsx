@@ -112,33 +112,42 @@ export function ProductPanel({ p, full, liked, like, purchase }: Props) {
             />
           ))}
         </div>
-        <div className="buy">
-          <div>
+        {p.soldOut ? (
+          <p role="status">En rupture de stock</p>
+        ) : (
+          <>
+            <div className="buy">
+              <div>
+                <button
+                  aria-label="Retirer une unité"
+                  disabled={qty === 1}
+                  onClick={() => setQty(qty - 1)}
+                >
+                  −
+                </button>
+                <output>{qty}</output>
+                <button
+                  aria-label="Ajouter une unité"
+                  onClick={() => setQty(qty + 1)}
+                >
+                  +
+                </button>
+              </div>
+              <button
+                className="cta"
+                onClick={() => purchase(qty, variant, false)}
+              >
+                Ajouter au panier · {qty * p.price} €
+              </button>
+            </div>
             <button
-              aria-label="Retirer une unité"
-              disabled={qty === 1}
-              onClick={() => setQty(qty - 1)}
+              className="instant"
+              onClick={() => purchase(qty, variant, true)}
             >
-              −
+              Acheter maintenant
             </button>
-            <output>{qty}</output>
-            <button
-              aria-label="Ajouter une unité"
-              onClick={() => setQty(qty + 1)}
-            >
-              +
-            </button>
-          </div>
-          <button className="cta" onClick={() => purchase(qty, variant, false)}>
-            Ajouter au panier · {qty * p.price} €
-          </button>
-        </div>
-        <button
-          className="instant"
-          onClick={() => purchase(qty, variant, true)}
-        >
-          Acheter maintenant
-        </button>
+          </>
+        )}
         <div className="more">
           <button
             onClick={like}

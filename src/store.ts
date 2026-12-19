@@ -80,20 +80,22 @@ const defaults = data.map(([name, type, price, color, description], id) => ({
   color,
   description,
 }));
-export type Product = (typeof defaults)[number];
+export type Product = (typeof defaults)[number] & { soldOut?: boolean };
 export const products: Product[] =
   JSON.parse(localStorage.getItem("catalog-v1") || "null") ?? defaults;
 export const active = products.filter((p) => !p.archived);
 export type Bag = Record<string, number>;
 export function summary(bag: Bag) {
-  const items = active.flatMap((p) =>
-    finishes(p).flatMap(({ color, filter }, variant) => {
-      const key = lineKey(p.id, variant);
-      return bag[key] > 0
-        ? [{ ...p, color, filter, variant, key, q: bag[key] }]
-        : [];
-    }),
-  );
+  const items = active
+    .filter((p) => !p.soldOut)
+    .flatMap((p) =>
+      finishes(p).flatMap(({ color, filter }, variant) => {
+        const key = lineKey(p.id, variant);
+        return bag[key] > 0
+          ? [{ ...p, color, filter, variant, key, q: bag[key] }]
+          : [];
+      }),
+    );
   const subtotal = items.reduce((s, p) => s + p.q * p.price, 0);
   const shipping = subtotal >= 100 ? 0 : 5;
   return { items, total: subtotal + shipping, shipping };

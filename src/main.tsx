@@ -1,3 +1,4 @@
+import { Collection } from "./Collection";
 import { ProductPanel, Cover } from "./Product";
 import {
   Principles,
@@ -26,6 +27,7 @@ import "./style.css";
 import "./theme.css";
 import "./effects.css";
 import "./collection.css";
+import "./catalogue.css";
 import { Features, Portrait, Comparison, Notes } from "./Editorial";
 
 type View =
@@ -196,6 +198,7 @@ function App() {
   }, [store]);
   const [direct, buy] = useState<Record<string, number> | null>(null);
   const order = summary(view === "Livraison" && direct ? direct : bag);
+  const catalogue = new URLSearchParams(location.search).has("catalogue");
   const page = active.find(
     (p) => String(p.id) === new URLSearchParams(location.search).get("produit"),
   );
@@ -229,6 +232,7 @@ function App() {
     set("Boutique");
   }
   function change(p: Product, d = 1, v = 0) {
+    if (p.soldOut) return;
     const id = lineKey(p.id, v);
     update({
       ...store,
@@ -241,7 +245,7 @@ function App() {
     <>
       <header ref={header}>
         <nav>
-          <button onClick={() => browse()}>Boutique ⌄</button>
+          <a href="?catalogue">Boutique</a>
           {["Casques", "Écouteurs", "Enceintes"].map((t) => (
             <button key={t} onClick={() => browse(t)}>
               {t}
@@ -268,32 +272,44 @@ function App() {
         </div>
       </header>
       <main>
-        {page ? (
-          <>
-            <Cover p={page} />
-            {panel(page, true)}
-            <Specification p={page} />
-            {page.id === 4 && <Figures />}
-          </>
+        {catalogue ? (
+          <Collection open={set} add={change} />
         ) : (
           <>
-            <Hero open={set} />
-            <Features open={set} browse={browse} />
-            <Principles />
-            <Story open={set} />
-          </>
-        )}
+            {page ? (
+              <>
+                <Cover p={page} />
+                {panel(page, true)}
+                <Specification p={page} />
+                {page.id === 4 && (
+                  <>
+                    <Anatomy />
+                    <Listening />
+                    <Figures />
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <Hero open={set} />
+                <Features open={set} browse={browse} />
+                <Principles />
+                <Story open={set} />
+              </>
+            )}
 
-        <Selection open={set} add={change} browse={browse} />
-        {!page && (
-          <>
-            {!products[4].archived && <Figures />}
-            <Portrait />
-            <Anatomy />
-            <Listening />
+            <Selection open={set} add={change} />
+            {!page && (
+              <>
+                {!products[4].archived && <Figures />}
+                <Portrait />
+                <Anatomy />
+                <Listening />
+              </>
+            )}
+            <Comparison open={set} />
           </>
         )}
-        <Comparison open={set} />
         <section className="subscribe">
           <Notes />
         </section>
@@ -302,7 +318,7 @@ function App() {
         <Notes />
         <div>
           <small>Boutique</small>
-          <button onClick={() => browse()}>Tous les produits</button>
+          <a href="?catalogue">Tous les produits</a>
           {["Enceintes", "Écouteurs", "Casques"].map((t) => (
             <button key={t} onClick={() => browse(t)}>
               {t}
@@ -335,7 +351,14 @@ function App() {
             set(null);
           }}
         >
-          {view === "Boutique" && <Catalog initial={category} open={set} />}
+          {view === "Boutique" && (
+            <>
+              <a className="line" href="?catalogue">
+                Tous les produits ↗
+              </a>
+              <Catalog initial={category} open={set} />
+            </>
+          )}
           {view === "Mes favoris" && (
             <List
               items={active.filter((i) => likes.includes(i.id))}
