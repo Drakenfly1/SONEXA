@@ -48,3 +48,15 @@ Cette démo conserve le catalogue et les commandes dans le stockage local du nav
 Les prix sont illustratifs. Les images des Apple AirPods Pro 2, Google Pixel Buds Pro 2, Samsung Galaxy Buds3 Pro, Google Nest Audio et JBL Flip 6 sont des illustrations générées. Vérifier les fiches et remplacer les illustrations par des photos autorisées avant commercialisation.
 
 Les portraits camerounais sont des créations générées. Les caractéristiques du comparateur sont illustratives. Le formulaire de la lettre mensuelle simule une inscription sans conserver ni transmettre l’adresse.
+
+## Explorer un produit
+
+Cliquer sur une carte pour ouvrir la fiche complète, ou sur l’œil pour afficher un aperçu rapide. Sur écran tactile, balayer la galerie horizontalement pour changer de vue. Les coloris supplémentaires sont des simulations visuelles et les deux dernières vues sont des agrandissements. Chaque finition conserve sa propre quantité dans le panier. L’achat direct permet de simuler une commande séparée.
+
+![Aperçu et sélecteur de finition](docs/apercu1440.jpg)
+![Fiche complète](docs/fiche1440.jpg)
+![Points interactifs](docs/anatomie1440.jpg)
+![Caractéristiques au défilement](docs/technique.jpg)
+![Bandeau animé](docs/bandeau.jpg)
+
+<img src="docs/apercu390.jpg" width="240" alt="Aperçu mobile"> <img src="docs/fiche390.jpg" width="240" alt="Fiche mobile"> <img src="docs/anatomie390.jpg" width="240" alt="Points interactifs sur mobile">

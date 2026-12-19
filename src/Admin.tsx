@@ -69,8 +69,9 @@ export function Admin() {
                 Commande #{store.orders.length - index} · {order.total} €
               </h3>
               {order.items.map((item) => (
-                <p key={item.id}>
-                  {item.q} × {item.name} · {item.price * item.q} €
+                <p key={item.key ?? item.id}>
+                  {item.q} × {item.name} · {item.color} · {item.price * item.q}{" "}
+                  €
                 </p>
               ))}
               Livraison · {order.shipping} €

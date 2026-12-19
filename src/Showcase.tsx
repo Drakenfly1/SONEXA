@@ -6,7 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, Eye } from "lucide-react";
 import { products, active, type Product } from "./store";
 
 type Open = { open: (product: Product) => void };
@@ -45,6 +45,7 @@ export function Hero({ open }: Open) {
     target: hero,
     offset: ["start start", "end start"],
   });
+  const fade = useTransform(scrollYProgress, [0, 0.32], [1, 0]);
   const tilt = useTransform(scrollYProgress, [0, 0.55], [0, 19]);
   const drop = useTransform(scrollYProgress, [0, 0.55], ["0%", "60%"]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -85,6 +86,7 @@ export function Hero({ open }: Open) {
           />
           <div className="copy">
             <motion.div
+              style={reduce ? {} : { opacity: fade }}
               initial={{ y: 26 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.8, ease }}
@@ -131,7 +133,12 @@ export function Selection({
   return (
     <section id="shop">
       <div className="row">
-        <h2>Les incontournables</h2>
+        <div>
+          <small>La collection · 2026</small>
+          <h2>
+            Les <em>incontournables</em>
+          </h2>
+        </div>
         <button onClick={browse}>
           Tout voir <ArrowUpRight className="arrow" />
         </button>
@@ -149,7 +156,7 @@ export function Selection({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.65, delay: (i % 4) * 0.075, ease }}
             >
-              <button onClick={() => open(p)}>
+              <a href={"?produit=" + p.id}>
                 <span className="frame">
                   <img src={p.image} alt={p.color} />
                 </span>
@@ -157,6 +164,13 @@ export function Selection({
                   {p.name}
                   <span>{p.price} €</span>
                 </span>
+              </a>
+              <button
+                className="peek"
+                onClick={() => open(p)}
+                aria-label={"Aperçu " + p.name}
+              >
+                <Eye />
               </button>
               <button
                 className="add"
@@ -210,6 +224,7 @@ export function Story({ open }: Open) {
         {!reduce && (
           <motion.div className="details" style={{ opacity: first }}>
             <span>01 / Audio spatial</span>
+            <span className="tech">50 mm · 312 g</span>
             <span>02 / Réduction de bruit</span>
           </motion.div>
         )}

@@ -1,13 +1,30 @@
+import { ProductPanel, Cover } from "./Product";
+import {
+  Principles,
+  Anatomy,
+  Figures,
+  Listening,
+  Specification,
+} from "./Scenes";
+
 import { Admin } from "./Admin";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
-import { products, active, load, summary, type Product } from "./store";
+import {
+  products,
+  active,
+  load,
+  lineKey,
+  summary,
+  type Product,
+} from "./store";
 import { Hero, Selection, Story } from "./Showcase";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./theme.css";
+import "./effects.css";
 import { Features, Portrait, Comparison, Notes } from "./Editorial";
 
 type View =
@@ -27,7 +44,7 @@ function List({ items, open }: { items: Product[]; open: Open }) {
     <>
       {items.map((p) => (
         <button
-          key={p.id}
+          key={p.id + "-" + p.color}
           className="line"
           disabled={products[p.id]?.archived}
           onClick={() => open(products[p.id])}
@@ -103,6 +120,25 @@ function Drawer({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  function dismiss() {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      close();
+      return;
+    }
+    el.animate(
+      [
+        { opacity: 1 },
+        {
+          opacity: 0,
+          transform: el.querySelector(".quick")
+            ? "scale(.975)"
+            : "translateX(36px)",
+        },
+      ],
+      { duration: 165, easing: "ease-in", fill: "forwards" },
+    ).onfinish = close;
+  }
   useEffect(() => {
     ref.current?.showModal();
     ref.current?.scrollTo(0, 0);
@@ -111,12 +147,22 @@ function Drawer({
     <dialog
       ref={ref}
       aria-label={title}
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault();
+        dismiss();
+      }}
       onClick={(e) => {
-        if (e.clientX < e.currentTarget.getBoundingClientRect().left) close();
+        const r = e.currentTarget.getBoundingClientRect();
+        if (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        )
+          dismiss();
       }}
     >
-      <button aria-label="Fermer" className="close" onClick={close}>
+      <button aria-label="Fermer" className="close" onClick={dismiss}>
         ×
       </button>
       <article>
@@ -134,16 +180,45 @@ function App() {
   useEffect(() => {
     localStorage.setItem("sonexa", JSON.stringify(store));
   }, [store]);
-  const order = summary(bag);
+  const [direct, buy] = useState<Record<string, number> | null>(null);
+  const order = summary(view === "Livraison" && direct ? direct : bag);
+  const page = active.find(
+    (p) => String(p.id) === new URLSearchParams(location.search).get("produit"),
+  );
+  function panel(product: Product, full = false) {
+    return (
+      <ProductPanel
+        key={product.id}
+        full={full}
+        p={product}
+        liked={likes.includes(product.id)}
+        like={() =>
+          update({
+            ...store,
+            likes: likes.includes(product.id)
+              ? likes.filter((i) => i !== product.id)
+              : [...likes, product.id],
+          })
+        }
+        purchase={(q, v, now) => {
+          if (now) {
+            buy({ [lineKey(product.id, v)]: q });
+            set("Livraison");
+          } else change(product, q, v);
+        }}
+      />
+    );
+  }
   const { total, shipping, items } = order;
   function browse(type = "") {
     setCategory(type);
     set("Boutique");
   }
-  function change(p: Product, d = 1) {
+  function change(p: Product, d = 1, v = 0) {
+    const id = lineKey(p.id, v);
     update({
       ...store,
-      bag: { ...bag, [p.id]: Math.max(0, (bag[p.id] || 0) + d) },
+      bag: { ...bag, [id]: Math.max(0, (bag[id] || 0) + d) },
     });
     set("Mon panier");
   }
@@ -179,12 +254,35 @@ function App() {
         </div>
       </header>
       <main>
-        <Hero open={set} />
-        <Features open={set} />
-        <Story open={set} />
-        <Portrait />
+        {page ? (
+          <>
+            <Cover p={page} />
+            {panel(page, true)}
+            <Specification p={page} />
+            {page.id === 4 && <Figures />}
+          </>
+        ) : (
+          <>
+            <Hero open={set} />
+            <Features open={set} />
+            <Principles />
+            <Story open={set} />
+          </>
+        )}
+
         <Selection open={set} add={change} browse={browse} />
+        {!page && (
+          <>
+            {!products[4].archived && <Figures />}
+            <Portrait />
+            <Anatomy />
+            <Listening />
+          </>
+        )}
         <Comparison open={set} />
+        <section className="subscribe">
+          <Notes />
+        </section>
       </main>
       <footer>
         <Notes />
@@ -199,8 +297,8 @@ function App() {
         </div>
         <div>
           <small>Découvrir</small>
-          <a href="#collection">Collection</a>
-          <a href="#studio">Le studio</a>
+          <a href="./#collection">Collection</a>
+          <a href="./#studio">Le studio</a>
           <a href="#compare">Comparer</a>
         </div>
         <div>
@@ -218,7 +316,10 @@ function App() {
       {view && (
         <Drawer
           title={typeof view === "string" ? view : view.name}
-          close={() => set(null)}
+          close={() => {
+            buy(null);
+            set(null);
+          }}
         >
           {view === "Boutique" && <Catalog initial={category} open={set} />}
           {view === "Mes favoris" && (
@@ -227,60 +328,27 @@ function App() {
               open={set}
             />
           )}
-          {p && (
-            <>
-              <span className="frame">
-                <img
-                  className="previewProduct"
-                  src={p.image ?? p.id + ".webp"}
-                  alt={p.name}
-                />
-              </span>
-              <div className="row">
-                {p.color}
-                <strong>{p.price} €</strong>
-              </div>
-              <p>{p.description}</p>
-              <button className="cta" onClick={() => change(p)}>
-                Ajouter au panier
-              </button>
-              <button
-                className="line"
-                onClick={() =>
-                  update({
-                    ...store,
-                    likes: likes.includes(p.id)
-                      ? likes.filter((id) => id !== p.id)
-                      : [...likes, p.id],
-                  })
-                }
-              >
-                {likes.includes(p.id)
-                  ? "♥ Retirer des favoris"
-                  : "♡ Ajouter aux favoris"}
-              </button>
-              <button className="line" onClick={() => browse()}>
-                Tous les produits →
-              </button>
-            </>
-          )}
+          {p && panel(p)}{" "}
           {view === "Mon panier" &&
             (items.length ? (
               <>
                 {items.map((i) => (
-                  <div key={i.id} className="line">
-                    <img src={i.image} alt="" />
+                  <div key={i.key} className="line">
+                    <img style={{ filter: i.filter }} src={i.image} alt="" />
                     <span>
-                      {i.name}
+                      {i.name} · {i.color}
                       <br />
                       <button
                         aria-label="Diminuer"
-                        onClick={() => change(i, -1)}
+                        onClick={() => change(i, -1, i.variant)}
                       >
                         −
                       </button>
                       {i.q}
-                      <button aria-label="Augmenter" onClick={() => change(i)}>
+                      <button
+                        aria-label="Augmenter"
+                        onClick={() => change(i, 1, i.variant)}
+                      >
                         +
                       </button>
                     </span>
@@ -304,11 +372,20 @@ function App() {
             ))}
           {view === "Livraison" && (
             <>
-              <p>{items.map((i) => i.q + " × " + i.name).join(" · ")}</p>
+              <p>
+                {items
+                  .map((i) => i.q + " × " + i.name + " · " + i.color)
+                  .join(" · ")}
+              </p>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  update({ ...store, orders: [order, ...orders], bag: {} });
+                  update({
+                    ...store,
+                    orders: [order, ...orders],
+                    bag: direct ? bag : {},
+                  });
+                  buy(null);
                   set("Commande simulée");
                 }}
               >
@@ -323,7 +400,12 @@ function App() {
                 </p>
                 <button className="cta">Simuler la commande · {total} €</button>
               </form>
-              <button onClick={() => set("Mon panier")}>
+              <button
+                onClick={() => {
+                  buy(null);
+                  set("Mon panier");
+                }}
+              >
                 Retour au panier
               </button>
             </>

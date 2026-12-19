@@ -84,11 +84,16 @@ export type Product = (typeof defaults)[number];
 export const products: Product[] =
   JSON.parse(localStorage.getItem("catalog-v1") || "null") ?? defaults;
 export const active = products.filter((p) => !p.archived);
-export type Bag = Record<number, number>;
+export type Bag = Record<string, number>;
 export function summary(bag: Bag) {
-  const items = active
-    .filter((p) => bag[p.id] > 0)
-    .map((p) => ({ ...p, q: bag[p.id] }));
+  const items = active.flatMap((p) =>
+    finishes(p).flatMap(({ color, filter }, variant) => {
+      const key = lineKey(p.id, variant);
+      return bag[key] > 0
+        ? [{ ...p, color, filter, variant, key, q: bag[key] }]
+        : [];
+    }),
+  );
   const subtotal = items.reduce((s, p) => s + p.q * p.price, 0);
   const shipping = subtotal >= 100 ? 0 : 5;
   return { items, total: subtotal + shipping, shipping };
@@ -105,4 +110,23 @@ export function load(): Store {
       return data;
   } catch {}
   return { bag: {}, likes: [], orders: [] };
+}
+
+export const lineKey = (id: number, variant: number) =>
+  variant ? id + "-" + variant : String(id);
+export function finishes(p: Product) {
+  return [
+    { color: p.color, filter: "none", hex: "#b8b6b5" },
+    {
+      color: "Carbone",
+      filter: "grayscale(1) brightness(.48) contrast(1.12)",
+      hex: "#37383c",
+    },
+    {
+      color: "Bleu acier",
+      filter:
+        "grayscale(1) sepia(.8) saturate(2.1) hue-rotate(174deg) brightness(.78)",
+      hex: "#778dbd",
+    },
+  ];
 }
